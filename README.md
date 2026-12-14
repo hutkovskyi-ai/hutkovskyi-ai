@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Google%20Sheets-34A853?style=for-the-badge&logo=googlesheets&logoColor=white" alt="Google Sheets"/>
   <img src="https://img.shields.io/badge/Telegram%20Bots-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"/>
   <img src="https://img.shields.io/badge/Shopify-7AB55C?style=for-the-badge&logo=shopify&logoColor=white" alt="Shopify"/>
+  <img src="https://img.shields.io/badge/Qdrant%20RAG-DC244C?style=for-the-badge&logo=qdrant&logoColor=white" alt="Qdrant"/>
 </p>
 
 ---
@@ -29,19 +30,20 @@
 
 | Project | What it does | Stack |
 |---|---|---|
-| **Call Transcription Pipeline** | Transcribes call-center recordings, classifies sentiment & category, calculates the exact cost of every call and logs results to Google Sheets | n8n · AssemblyAI · Groq LLM · Google Sheets |
-| **AI Context Engine** | Selects Zoho leads, analyzes them together with call transcripts and keeps an up-to-date AI client profile in a CRM field after every call | n8n · Zoho CRM · Deepgram · OpenAI |
-| **Deal Health Score** | AI agent that reviews a deal's calls, notes and tasks and scores it 1–10 (healthy / needs attention / critical) | n8n · AI Agent · Zoho CRM |
-| **AI Call Script Generator** | Generates a personalized call script for a lead with one click from the CRM | n8n · Zoho CRM · OpenAI |
-| **Shopify MVP Stand** | Tests the full cycle: link click → payment → record in a table → postback | Shopify · n8n · Airtable / Google Sheets |
+| [**AI Call Analysis**](https://github.com/hutkovskyi-ai/ai-call-analysis-zadarma-zoho) | Transcribes every recorded sales call, scores the lead, writes the summary, next step and objections to Zoho CRM and notifies the manager | n8n · Zadarma · Deepgram · Claude · Zoho CRM · Telegram |
+| [**AI Sales Proposal Generator**](https://github.com/hutkovskyi-ai/ai-sales-proposal-generator-rag) | Writes a personalised proposal from real cases and objections (RAG), sends it to the client after manager approval | n8n · Qdrant · OpenAI · Google Docs · Gmail · Zoho CRM |
+| [**Deal Health Score**](https://github.com/hutkovskyi-ai/deal-health-score-ai-agent) | Weekly AI agent that scores every open deal 1–10 from calls, notes and tasks and alerts about deals at risk | n8n · AI Agent · Zoho CRM · Google Sheets · Telegram |
+| [**AI Ticket Routing + SLA**](https://github.com/hutkovskyi-ai/ai-ticket-routing-sla) | Classifies and routes support emails, watches SLA deadlines and escalates owner → team lead → director | n8n · OpenAI · Gmail · Google Sheets · Slack |
+| [**AI Email Autopilot**](https://github.com/hutkovskyi-ai/ai-email-autopilot-gmail) | Sorts customer emails into P1–P4: urgent alert, draft reply, auto-reply or archive | n8n · Gmail · OpenAI · Google Sheets · Telegram |
+| [**Shopify Affiliate Tracking**](https://github.com/hutkovskyi-ai/shopify-affiliate-tracking-mvp) | Tracks partner clicks, matches paid Shopify orders and sends conversion postbacks, no paid platform needed | n8n · Shopify · Google Sheets |
 
-> Detailed case repositories with exported n8n workflows (`.json`) are being added — see pinned repositories.
+> Every repository contains a case description, an architecture diagram and a sanitized n8n workflow export (`.json`) ready to import.
 
 ## 🛠 Tech stack
 
-- **Automation:** n8n (self-hosted), Webhooks, REST APIs, JavaScript (Code nodes)
-- **AI:** OpenAI, Groq, AI Agents, prompt engineering, AssemblyAI, Deepgram
-- **CRM & data:** Zoho CRM, Google Sheets, Airtable, PostgreSQL
+- **Automation:** n8n (self-hosted), Webhooks, sub-workflows, REST APIs, JavaScript (Code nodes)
+- **AI:** OpenAI, Claude, Groq, AI Agents, RAG (Qdrant), prompt engineering, AssemblyAI, Deepgram
+- **CRM & data:** Zoho CRM, Google Sheets / Docs / Drive, Gmail, Slack, Airtable, PostgreSQL
 - **Web:** Wix, Shopify, landing pages & lead forms
 - **Infra:** Google Cloud Compute Engine, DuckDNS
 
